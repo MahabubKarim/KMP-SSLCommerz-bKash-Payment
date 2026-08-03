@@ -13,6 +13,7 @@ kotlin {
 dependencies {
     implementation(project(":app:shared"))
 
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)
 
     implementation(libs.compose.uiToolingPreview)

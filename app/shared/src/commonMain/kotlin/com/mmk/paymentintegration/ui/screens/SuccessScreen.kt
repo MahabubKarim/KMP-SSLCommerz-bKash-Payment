@@ -76,12 +76,12 @@ data class SuccessScreen(
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.height(40.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 // Success Icon
                 Box(
                     modifier = Modifier
-                        .size(100.dp)
+                        .size(80.dp)
                         .scale(scaleAnim)
                         .clip(CircleShape)
                         .background(Color(0xFF4CAF50)),
@@ -99,7 +99,7 @@ data class SuccessScreen(
 
                 Text(
                     text = stringResource(Res.string.payment_success),
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold
                 )
@@ -111,7 +111,7 @@ data class SuccessScreen(
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(40.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 // Receipt Card
                 ElevatedCard(
@@ -130,7 +130,7 @@ data class SuccessScreen(
                             text = stringResource(Res.string.order_summary),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
 
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -147,7 +147,7 @@ data class SuccessScreen(
                             onClick = { downloadReceipt(paymentRequest, transactionId) },
                             modifier = Modifier.fillMaxWidth().height(50.dp),
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                         ) {
                             Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(20.dp))
                             Spacer(modifier = Modifier.width(8.dp))
@@ -162,7 +162,7 @@ data class SuccessScreen(
                     onClick = { navigator.popUntilRoot() },
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary)
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary)
                 ) {
                     Icon(Icons.Default.Home, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
@@ -188,7 +188,7 @@ private fun SuccessDetailRow(label: String, value: String, isBold: Boolean = fal
             text = value,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium,
-            color = statusColor ?: if (isBold) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            color = statusColor ?: if (isBold) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.End,
             modifier = Modifier.padding(start = 16.dp)
         )

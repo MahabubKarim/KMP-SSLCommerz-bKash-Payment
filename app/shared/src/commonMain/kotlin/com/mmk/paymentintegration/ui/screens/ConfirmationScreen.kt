@@ -159,7 +159,7 @@ data class ConfirmationScreen(val request: PaymentRequest) : Screen {
                             .padding(paddingValues),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.secondary)
                     }
                 }
             }

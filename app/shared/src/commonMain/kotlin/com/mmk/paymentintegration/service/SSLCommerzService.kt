@@ -11,10 +11,12 @@ import kotlinx.serialization.json.*
 import kotlin.text.get
 
 class SSLCommerzService(private val client: HttpClient) : IPaymentService {
-    // private val storeId = "mmk68da57a70d89b"
-    private val storeId = "unite6a70234ccc246"
-    // private val storePassword = "mmk68da57a70d89b@ssl"
-    private val storePassword = "ab519de2b2014417b5cd480616155918"
+
+    private val storeId = "mmk68da57a70d89b"
+    private val storePassword = "mmk68da57a70d89b@ssl"
+
+    // private val storeId = "unite6a70234ccc246"
+    //private val storePassword = "ab519de2b2014417b5cd480616155918"
     private val baseUrl = "https://sandbox.sslcommerz.com"
 
     companion object {
