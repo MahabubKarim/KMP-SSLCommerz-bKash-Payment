@@ -1,0 +1,11 @@
+- [x] Modify `SSLCommerzService` to expose success URL constant
+- [x] Create `SuccessScreen` Composable
+- [x] Create `PlatformWebView` (expect/actual)
+    - [x] `commonMain`: `expect fun PlatformWebView`
+    - [x] `androidMain`: `actual fun PlatformWebView`
+    - [x] `iosMain`: `actual fun PlatformWebView`
+    - [x] `desktopMain`: `actual fun PlatformWebView` (redirect/browser)
+    - [x] `wasmJsMain`: `actual fun PlatformWebView` (redirect)
+- [x] Create `PaymentWebViewScreen` to host the WebView
+- [x] Update `ConfirmationScreen` to handle navigation to WebView and loading state
+- [ ] Verify the flow on Android
