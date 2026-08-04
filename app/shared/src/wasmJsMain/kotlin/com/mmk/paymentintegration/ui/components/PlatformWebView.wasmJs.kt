@@ -13,6 +13,7 @@ import kotlinx.browser.window
 actual fun PlatformWebView(
     url: String,
     onUrlChange: (String) -> Unit,
+    onError: (String) -> Unit,
     modifier: Modifier
 ) {
     LaunchedEffect(url) {

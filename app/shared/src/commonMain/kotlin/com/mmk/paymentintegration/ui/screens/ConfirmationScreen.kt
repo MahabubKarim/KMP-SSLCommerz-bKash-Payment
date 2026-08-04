@@ -17,40 +17,39 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.koin.getScreenModel
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 import com.mmk.paymentintegration.domain.PaymentRequest
 import com.mmk.paymentintegration.ui.viewmodel.PaymentViewModel
+import org.koin.compose.koinInject
 
 import org.jetbrains.compose.resources.stringResource
 import paymentintegration.app.shared.generated.resources.Res
 import paymentintegration.app.shared.generated.resources.*
 
-data class ConfirmationScreen(val request: PaymentRequest) : Screen {
-    @OptIn(ExperimentalMaterial3Api::class)
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
-        val viewModel = getScreenModel<PaymentViewModel>()
-        val paymentResponse by viewModel.paymentResponse.collectAsState()
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ConfirmationScreen(
+    request: PaymentRequest,
+    onBack: () -> Unit,
+    onNavigateToWebView: (String, PaymentRequest) -> Unit
+) {
+    val viewModel = koinInject<PaymentViewModel>()
+    val paymentResponse by viewModel.paymentResponse.collectAsState()
 
-        LaunchedEffect(paymentResponse) {
-            paymentResponse?.paymentUrl?.let { url ->
-                navigator.push(PaymentWebViewScreen(url, request))
-            }
+    LaunchedEffect(paymentResponse) {
+        paymentResponse?.paymentUrl?.let { url ->
+            onNavigateToWebView(url, request)
         }
+    }
 
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(stringResource(Res.string.confirmation), fontWeight = FontWeight.Bold) },
-                    navigationIcon = {
-                        IconButton(onClick = { navigator.pop() }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                        }
-                    },
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(Res.string.confirmation), fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         titleContentColor = MaterialTheme.colorScheme.onSecondary,
@@ -129,7 +128,7 @@ data class ConfirmationScreen(val request: PaymentRequest) : Screen {
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         OutlinedButton(
-                            onClick = { navigator.pop() },
+                            onClick = onBack,
                             modifier = Modifier
                                 .weight(1f)
                                 .height(50.dp),
@@ -165,7 +164,6 @@ data class ConfirmationScreen(val request: PaymentRequest) : Screen {
             }
         }
     }
-}
 
 @Composable
 private fun InfoSection(title: String) {
@@ -198,4 +196,5 @@ private fun InfoRow(label: String, value: String, isValueBold: Boolean = false) 
         )
     }
 }
+
 

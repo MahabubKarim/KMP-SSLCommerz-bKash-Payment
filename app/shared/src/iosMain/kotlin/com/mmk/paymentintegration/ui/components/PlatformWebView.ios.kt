@@ -16,6 +16,7 @@ import kotlinx.cinterop.ExperimentalForeignApi
 actual fun PlatformWebView(
     url: String,
     onUrlChange: (String) -> Unit,
+    onError: (String) -> Unit,
     modifier: Modifier
 ) {
     UIKitView(
@@ -25,6 +26,24 @@ actual fun PlatformWebView(
             webView.navigationDelegate = object : NSObject(), WKNavigationDelegateProtocol {
                 override fun webView(webView: WKWebView, didFinishNavigation: WKNavigation?) {
                     webView.URL?.absoluteString?.let { onUrlChange(it) }
+                }
+
+                @Suppress("CONFLICTING_OVERLOADS")
+                override fun webView(
+                    webView: WKWebView,
+                    didFailNavigation: WKNavigation?,
+                    withError: platform.Foundation.NSError
+                ) {
+                    onError(withError.localizedDescription)
+                }
+
+                @Suppress("CONFLICTING_OVERLOADS")
+                override fun webView(
+                    webView: WKWebView,
+                    didFailProvisionalNavigation: WKNavigation?,
+                    withError: platform.Foundation.NSError
+                ) {
+                    onError(withError.localizedDescription)
                 }
 
                 override fun webView(

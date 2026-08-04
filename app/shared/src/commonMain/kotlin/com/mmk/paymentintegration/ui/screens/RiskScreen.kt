@@ -11,27 +11,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
-
 import org.jetbrains.compose.resources.stringResource
 import paymentintegration.app.shared.generated.resources.Res
 import paymentintegration.app.shared.generated.resources.*
 
-class RiskScreen : Screen {
-    override val key: String = "RiskScreen"
-    @OptIn(ExperimentalMaterial3Api::class)
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(stringResource(Res.string.verification_pending), fontWeight = FontWeight.Bold) },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        titleContentColor = MaterialTheme.colorScheme.onSecondary
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RiskScreen(onBackToHome: () -> Unit) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(Res.string.verification_pending), fontWeight = FontWeight.Bold) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    titleContentColor = MaterialTheme.colorScheme.onSecondary
                     )
                 )
             },
@@ -74,7 +67,7 @@ class RiskScreen : Screen {
                 Spacer(modifier = Modifier.weight(1f))
                 
                 Button(
-                    onClick = { navigator.popUntilRoot() },
+                    onClick = onBackToHome,
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
@@ -83,5 +76,4 @@ class RiskScreen : Screen {
                 }
             }
         }
-    }
 }

@@ -10,6 +10,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 actual fun PlatformWebView(
     url: String,
     onUrlChange: (String) -> Unit,
+    onError: (String) -> Unit,
     modifier: Modifier
 ) {
     AndroidView(
@@ -24,6 +25,23 @@ actual fun PlatformWebView(
 
                     override fun onPageFinished(view: WebView?, url: String?) {
                         url?.let { onUrlChange(it) }
+                    }
+
+                    override fun onReceivedError(
+                        view: WebView?,
+                        errorCode: Int,
+                        description: String?,
+                        failingUrl: String?
+                    ) {
+                        onError(description ?: "Unknown error")
+                    }
+
+                    override fun onReceivedHttpError(
+                        view: WebView?,
+                        request: android.webkit.WebResourceRequest?,
+                        errorResponse: android.webkit.WebResourceResponse?
+                    ) {
+                        onError(errorResponse?.reasonPhrase ?: "HTTP error")
                     }
                 }
                 settings.javaScriptEnabled = true

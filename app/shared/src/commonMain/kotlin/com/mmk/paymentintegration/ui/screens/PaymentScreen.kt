@@ -14,10 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.koin.getScreenModel
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 import com.mmk.paymentintegration.domain.PaymentRequest
 import com.mmk.paymentintegration.domain.settings.Language
 import com.mmk.paymentintegration.ui.viewmodel.SettingsViewModel
@@ -27,15 +23,12 @@ import paymentintegration.app.shared.generated.resources.*
 import org.koin.compose.koinInject
 import kotlin.time.Clock
 
-class PaymentScreen : Screen {
-    @OptIn(ExperimentalMaterial3Api::class)
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
-        val settingsViewModel = koinInject<SettingsViewModel>()
-        val language by settingsViewModel.language.collectAsState()
+@Composable
+fun PaymentScreen(onNavigateToConfirmation: (PaymentRequest) -> Unit) {
+    val settingsViewModel = koinInject<SettingsViewModel>()
+    val language by settingsViewModel.language.collectAsState()
 
-        var amount by remember { mutableStateOf("100") }
+    var amount by remember { mutableStateOf("100") }
         var customerName by remember { mutableStateOf("smhossain") }
         var email by remember { mutableStateOf("hoit@ufplc.com") }
         var phone by remember { mutableStateOf("+8801730725698") }
@@ -49,11 +42,11 @@ class PaymentScreen : Screen {
                 TopAppBar(
                     title = { Text(stringResource(Res.string.payment_details), fontWeight = FontWeight.Bold) },
                     actions = {
-                        IconButton(onClick = { settingsViewModel.toggleLanguage() }) {
+                        /*IconButton(onClick = { settingsViewModel.toggleLanguage() }) {
                             Text(if (language == Language.ENGLISH) "BN" else "EN", 
                                 color = MaterialTheme.colorScheme.onSecondary, 
                                 fontWeight = FontWeight.Bold)
-                        }
+                        }*/
                         IconButton(onClick = { settingsViewModel.toggleTheme() }) {
                             Icon(Icons.Default.Brightness4, contentDescription = "Toggle Theme")
                         }
@@ -189,7 +182,7 @@ class PaymentScreen : Screen {
                             productCategory = category,
                             customerAddress = address
                         )
-                        navigator.push(ConfirmationScreen(request))
+                        onNavigateToConfirmation(request)
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -254,4 +247,5 @@ class PaymentScreen : Screen {
             }
         }
     }
-}
+
+

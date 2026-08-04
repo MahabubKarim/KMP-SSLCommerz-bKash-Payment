@@ -7,5 +7,6 @@ import androidx.compose.ui.Modifier
 expect fun PlatformWebView(
     url: String,
     onUrlChange: (String) -> Unit,
+    onError: (String) -> Unit = {},
     modifier: Modifier = Modifier
 )
